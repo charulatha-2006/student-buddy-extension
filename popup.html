@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Buddy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="top-bar">
+    <div class="tabs">
+      <button class="tab-button active" data-tab="todo">To-Do</button>
+      <button class="tab-button" data-tab="notes">Notes</button>
+      <button class="tab-button" data-tab="reminders">Reminders</button>
+      <button class="tab-button" data-tab="pomodoro">Pomodoro</button>
+      <button class="tab-button" data-tab="stats">Stats</button>
+    </div>
+    <div class="header-right">
+      <div class="streak-badge">
+        🔥 Streak: <span id="headerStreak">0</span> days
+      </div>
+      <div class="theme-toggle">
+        <label>
+          🌙 Dark Mode
+          <input type="checkbox" id="darkModeToggle" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- To-Do -->
+  <div class="tab-content" id="todo">
+    <h2>📋 To-Do List</h2>
+    <input type="text" id="taskInput" placeholder="Enter a task" />
+    <button id="addTask">Add</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <!-- Notes -->
+  <div class="tab-content hidden" id="notes">
+    <h2>📝 Notes</h2>
+    <textarea id="noteArea" placeholder="Write your notes here..."></textarea>
+    <button id="saveNote">Save</button>
+  </div>
+
+  <!-- Reminders -->
+  <div class="tab-content hidden" id="reminders">
+    <h2>⏰ Reminders</h2>
+    <input type="text" id="reminderInput" placeholder="Reminder text" />
+    <input type="datetime-local" id="reminderTime" />
+    <select id="repeatInterval">
+      <option value="0">One-time</option>
+      <option value="15">Every 15 mins</option>
+      <option value="60">Hourly</option>
+      <option value="1440">Daily</option>
+    </select>
+    <button id="setReminder">Set</button>
+    <ul id="reminderList"></ul>
+  </div>
+
+  <!-- Pomodoro -->
+  <div class="tab-content hidden" id="pomodoro">
+    <h2>🍅 Pomodoro Timer</h2>
+    <div class="circle">
+      <svg>
+        <circle cx="60" cy="60" r="54"></circle>
+        <circle id="progressCircle" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <div id="timerDisplay">25:00</div>
+    </div>
+    <button id="startPomodoro">Start</button>
+    <button id="resetPomodoro">Reset</button>
+    <p id="pomodoroStatus">Ready to focus!</p>
+
+    <div class="focus-toggle">
+      <label>
+        <input type="checkbox" id="focusModeToggle" />
+        🚫 Enable Focus Mode
+      </label>
+    </div>
+
+    <h3>Blocked Sites</h3>
+    <input type="text" id="blockSiteInput" placeholder="Enter site (e.g. youtube.com)" />
+    <button id="addBlockedSite">Add Site</button>
+    <ul id="blockedSitesList"></ul>
+  </div>
+
+  <!-- Stats -->
+ <div class="tab-content hidden" id="stats">
+  <h2>📊 Weekly Stats</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-title">✅ Tasks Completed</div>
+      <div class="stat-value" id="statsTasks">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">🔔 Reminders Triggered</div>
+      <div class="stat-value" id="statsReminders">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">🍅 Pomodoro Sessions</div>
+      <div class="stat-value" id="statsPomodoros">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">🔥 Daily Streak</div>
+      <div class="stat-value" id="statsStreak">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">⏱️ Focus vs Break</div>
+      <div class="stat-value" id="focusBreakRatio">0 min focus / 0 min break</div>
+    </div>
+  </div>
+
+  <div class="charts-section">
+    <h3>📊 Weekly Activity Chart</h3>
+    <canvas id="statsChart" width="320" height="200"></canvas>
+
+    <h3>📈 Streak Progress</h3>
+    <canvas id="streakChart" width="320" height="200"></canvas>
+  </div>
+
+  <div class="settings-section">
+    <h3>⚙️ Backup & Restore</h3>
+    <button id="exportBtn">⬇️ Export Settings</button>
+    <input type="file" id="importFile" accept=".json" />
+
+
+    <h3>🧹 Reset Stats</h3>
+    <button id="resetStats">Reset Stats</button>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="popup.js"></script>
+</body>
+</html>
