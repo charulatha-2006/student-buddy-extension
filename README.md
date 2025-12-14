@@ -37,9 +37,20 @@ A productivity-focused Chrome extension designed for students to stay organized,
 
 ## 📷 Screenshots
 
-*(Add screenshots here showing the popup layout, Pomodoro timer, streak badge, and stats dashboard)*
+### To-Do View
+![To-Do Screenshot](screenshots/TODO.png)
 
----
+### Reminders
+![Reminders Screenshot](screenshots/REMINDERS.png)
+
+### Pomodoro Timer
+![Pomodoro Screenshot](screenshots/POMODORO.png)
+
+### Stat 
+![Stat Screenshot](screenshots/STATS.png).
+
+
+
 
 ## 📁 Folder Structure
 student-buddy-extension/ 
